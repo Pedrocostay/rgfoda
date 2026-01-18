@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Carrossel com Ícones</title>
+
+  <!-- Swiper CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/swiper/swiper-bundle.min.css" />
+
+  <style>
+    /* Estilos globais */
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      font-family: Arial, sans-serif;
+      overflow: hidden; /* Remove barras de rolagem desnecessárias */
+    }
+
+    /* Barra superior */
+    .header-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 50px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: white;
+      border-bottom: 1px solid #ddd;
+      padding: 0 15px;
+      z-index: 1000;
+    }
+
+    .header-bar a {
+      color: #074da1;
+      text-decoration: none;
+    }
+
+    /* Texto de atualização */
+    .update-info {
+      background-color: #ffffff;
+      padding: 10px 0;
+      text-align: center;
+      font-size: 14px;
+      color: black;
+      z-index: 999;
+      margin-top: 60px; /* Espaço abaixo da barra superior */
+    }
+
+    /* Ícone de atualização */
+    .update-info .icon-circle {
+      display: inline-block;
+      width: 20px;
+      height: 20px;
+      background-color: #4CAF50;
+      border-radius: 50%;
+      color: white;
+      font-size: 12px;
+      line-height: 20px;
+      margin-right: 15px;
+    }
+
+    /* Estilos do carrossel */
+    .carousel-container {
+      padding-bottom: 100px;
+      width: 100%;
+      height: calc(100% - 110px); /* Subtrai a altura do topo e do texto de atualização */
+    }
+
+    .carousel-wrapper {
+      /* Swiper requires this class to manage slides */
+    }
+
+    .carousel-slide {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+    }
+
+    .carousel-slide img {
+      max-width: 100%;
+      max-height: 100%;
+      margin-bottom: 70px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+
+    /* Paginação personalizada */
+    .carousel-pagination {
+      position: fixed; /* Mantém fixado na parte inferior */
+      bottom: 45px; /* Distância da parte inferior */
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      justify-content: space-between; /* Espaça uniformemente os itens */
+      align-items: center;
+      width: 290px; /* Ajuste conforme necessário para maior espaçamento */
+      z-index: 1000;
+    }
+
+    .carousel-pagination .pagination-icon {
+      width: 30px;
+      height: 30px;
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: contain;
+      opacity: 0.5; /* Ícone desativado */
+      cursor: pointer;
+      transition: opacity 0.3s ease, filter 0.3s ease;
+    }
+
+    /* Ícones personalizados */
+    .pagination-icon-profile {
+      background-image: url('user1.png');
+    }
+
+    .pagination-icon-fingerprint {
+      background-image: url('fingerprint-scan.png');
+    }
+
+    .pagination-icon-qr {
+      background-image: url('qr.png');
+    }
+
+    /* Remove o comportamento padrão ao clicar no ícone */
+    .pagination-icon:focus,
+    .pagination-icon:active {
+      outline: none;
+      box-shadow: none;
+      background-color: transparent; /* Garante que não haverá cor de fundo inesperada */
+      filter: none; /* Evita alterações no filtro */
+    }
+
+    /* Estado ativo */
+    .carousel-pagination .pagination-icon.active {
+      opacity: 1; /* Torna o ícone completamente visível */
+      filter: invert(19%) sepia(94%) saturate(2641%) hue-rotate(208deg) brightness(91%) contrast(86%);
+    }
+  </style>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+  <div class="header-bar">
+    <a href="#" class="left-link">Fechar</a>
+    <div class="center-title">Frente</div>
+    <a href="#" class="right-link" style="font-size: 25px; margin-bottom: 10px; color: #074da1;">...</a>
+  </div>
+  <div class="update-info">
+    <span class="icon-circle">✓</span>Atualizado em 30/12/2024 às 03:10
+  </div>
+  <div class="carousel-container">
+    <div class="carousel-wrapper swiper-wrapper">
+      <div class="carousel-slide swiper-slide">
+        <img src="rg1.png" alt="Slide 1">
+      </div>
+      <div class="carousel-slide swiper-slide">
+        <img src="rg2.png" alt="Slide 2">
+      </div>
+      <div class="carousel-slide swiper-slide">
+        <img src="qr-code.png" alt="Slide 3">
+      </div>
+    </div>
+    <!-- Paginação personalizada -->
+    <div class="carousel-pagination">
+      <div class="pagination-icon pagination-icon-profile"></div>
+      <div class="pagination-icon pagination-icon-fingerprint"></div>
+      <div class="pagination-icon pagination-icon-qr"></div>
+    </div>
+  </div>
+
+  <!-- Swiper JS -->
+  <script src="https://unpkg.com/swiper/swiper-bundle.min.js"></script>
+
+  <!-- Inicialização do Swiper -->
+  <script>
+    // Inicializar o Swiper com a nova classe 'carousel-container'
+    var swiper = new Swiper('.carousel-container', {
+      loop: false,
+      pagination: false, // Desativa a paginação padrão do Swiper
+      on: {
+        slideChange: function () {
+          updateCustomPagination(swiper.activeIndex);
+        },
+      },
+    });
+
+    /**
+     * Atualiza o estado dos ícones de paginação personalizados
+     * @param {number} activeIndex - Índice do slide ativo
+     */
+    function updateCustomPagination(activeIndex) {
+      const icons = document.querySelectorAll('.carousel-pagination .pagination-icon');
+      icons.forEach((icon, index) => {
+        icon.classList.toggle('active', index === activeIndex);
+      });
+    }
+
+    /**
+     * Adiciona navegação aos ícones de paginação personalizados
+     */
+    function addPaginationNavigation() {
+      const icons = document.querySelectorAll('.carousel-pagination .pagination-icon');
+      icons.forEach((icon, index) => {
+        icon.addEventListener('click', () => {
+          swiper.slideTo(index);
+        });
+      });
+    }
+
+    // Inicializar estado dos ícones e adicionar eventos de navegação
+    document.addEventListener('DOMContentLoaded', () => {
+      updateCustomPagination(0); // Define o primeiro ícone como ativo
+      addPaginationNavigation(); // Adiciona eventos de clique aos ícones
+    });
+  </script>
+</body>
+</html>

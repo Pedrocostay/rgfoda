@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="RG Digital SP">
+  <link rel="apple-touch-icon" href="logo-app.webp">
+  <!-- Swiper CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/swiper/swiper-bundle.min.css" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>Minha Carteira</title>
+  <style>
+    body {
+   
+      font-family: Arial, sans-serif;
+      background-color: #ffffff; /* Fundo cinza claro */
+    }
+
+    .header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background-color: white;
+      text-align: center;
+      padding: 15px 0;
+      border-bottom: 1px solid #ccc; /* Linha fina abaixo do cabeçalho */
+      z-index: 1000;
+    }
+
+    .header h1 {
+      margin: 0;
+      font-size: 17px;
+      color: black;
+      font-weight: 400;
+    }
+
+    .content {
+      padding: 70px 15px; /* Espaçamento para evitar sobreposição com o cabeçalho */
+    }
+
+    .card {
+      display: flex;
+      align-items: center;
+      background-color: white;
+      border: 1px solid #d7cdcd;
+      border-radius: 8px;
+      padding: 10px 15px;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      max-width: 400px;
+      margin: 0px auto; /* Centraliza e adiciona margem */
+      position: relative; /* Necessário para o detalhe azul */
+    }
+
+    .blue-bar {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 8px; /* Largura do detalhe azul */
+      background-color: #0046ad; /* Azul representando São Paulo */
+      border-radius: 8px 0 0 8px; /* Arredondamento */
+    }
+
+    .card-content {
+      flex: 1;
+      margin-left: 15px; /* Para dar espaço ao detalhe azul */
+    }
+
+    .card-content h1 {
+      font-size: 16px;
+      font-weight: bold;
+      margin: 0;
+      color: black;
+      line-height: 1.4; /* Melhor espaçamento entre linhas */
+    }
+
+    .card-content h2 {
+      font-size: 14px;
+      font-weight: normal;
+      margin: 5px 0;
+      color: #666;
+      line-height: 1.3;
+    }
+
+    .card-content p {
+      font-size: 14px;
+      color: black;
+      margin: 5px 0;
+      display: flex;
+      align-items: center;
+      line-height: 1.2;
+    }
+
+    .flag {
+      width: 20px;
+      height: 15px;
+      margin-right: 8px;
+    }
+
+    .menu {
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+      background-color: white;
+      border-top: 1px solid #ffffff;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      padding: 25px 0;
+      z-index: 1000;
+    }
+
+    .menu-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-decoration: none;
+      color: #666;
+      font-size: 12px;
+    }
+
+    .menu-item.active {
+      color: #0046ad; /* Azul para o item ativo */
+    }
+
+    .menu-item i {
+      font-size: 20px;
+      margin-bottom: 5px;
+    }
+  </style>
+   <style>
+    /* Estilos globais */
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      font-family: Arial, sans-serif;
+      overflow: hidden; /* Remove barras de rolagem desnecessárias */
+    }
+
+    /* Barra superior */
+    .header-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 50px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: white;
+      border-bottom: 1px solid #ddd;
+      padding: 0 15px;
+      z-index: 1000;
+    }
+
+    .header-bar a {
+      color: #074da1;
+      text-decoration: none;
+    }
+
+    /* Texto de atualização */
+    .update-info {
+      background-color: #ffffff;
+      padding: 10px 0;
+      text-align: center;
+      font-size: 14px;
+      color: black;
+      z-index: 999;
+      margin-top: 60px; /* Espaço abaixo da barra superior */
+    }
+
+    /* Ícone de atualização */
+    .update-info .icon-circle {
+      display: inline-block;
+      width: 20px;
+      height: 20px;
+      background-color: #4CAF50;
+      border-radius: 50%;
+      color: white;
+      font-size: 12px;
+      line-height: 20px;
+      margin-right: 15px;
+    }
+
+    /* Estilos do carrossel */
+    .carousel-container {
+      padding-bottom: 100px;
+      width: 100%;
+      height: calc(100% - 110px); /* Subtrai a altura do topo e do texto de atualização */
+    }
+
+    .carousel-wrapper {
+      /* Swiper requires this class to manage slides */
+    }
+
+    .carousel-slide {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+    }
+
+    .carousel-slide img {
+      max-width: 100%;
+      max-height: 100%;
+      margin-bottom: 70px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+
+    /* Paginação personalizada */
+    .carousel-pagination {
+      position: fixed; /* Mantém fixado na parte inferior */
+      bottom: 45px; /* Distância da parte inferior */
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      justify-content: space-between; /* Espaça uniformemente os itens */
+      align-items: center;
+      width: 290px; /* Ajuste conforme necessário para maior espaçamento */
+      z-index: 1000;
+    }
+
+    .carousel-pagination .pagination-icon {
+      width: 30px;
+      height: 30px;
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: contain;
+      opacity: 0.5; /* Ícone desativado */
+      cursor: pointer;
+      transition: opacity 0.3s ease, filter 0.3s ease;
+    }
+
+    /* Ícones personalizados */
+    .pagination-icon-profile {
+      background-image: url('user1.png');
+    }
+
+    .pagination-icon-fingerprint {
+      background-image: url('fingerprint-scan.png');
+    }
+
+    .pagination-icon-qr {
+      background-image: url('qr.png');
+    }
+
+    /* Remove o comportamento padrão ao clicar no ícone */
+    .pagination-icon:focus,
+    .pagination-icon:active {
+      outline: none;
+      box-shadow: none;
+      background-color: transparent; /* Garante que não haverá cor de fundo inesperada */
+      filter: none; /* Evita alterações no filtro */
+    }
+
+    /* Estado ativo */
+    .carousel-pagination .pagination-icon.active {
+      opacity: 1; /* Torna o ícone completamente visível */
+      filter: invert(19%) sepia(94%) saturate(2641%) hue-rotate(208deg) brightness(91%) contrast(86%);
+    }
+  </style>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+<!-- INICIO DO SITE -->
+ <div class="etapa1" id="etapa1" > 
+  <div class="header">
+    <h1>Minha Carteira</h1>
+  </div>
+  <div class="content">
+    <div class="card" onclick="esconder('etapa1', 'etapa2')">
+      <div class="blue-bar"></div>
+      <div class="card-content">
+        <h1>RG DIGITAL - SÃO PAULO</h1>
+        <h2>PEDRO ABEL DANTAS DE JESUS</h2>
+        <p>
+          <img class="flag" src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/Bandeira_do_estado_de_S%C3%A3o_Paulo.svg/1920px-Bandeira_do_estado_de_S%C3%A3o_Paulo.svg.png" alt="São Paulo">
+       53.677.93-1
+        </p>
+      </div>
+    </div>
+  </div>
+
+
+  <div class="menu">
+    <a href="#" class="menu-item active">
+      <i class="fas fa-wallet"></i>
+      <span>Início</span>
+    </a>
+    <a href="#" class="menu-item">
+      <i class="fas fa-plus-circle"></i>
+      <span>Novo</span>
+    </a>
+    <a href="#" class="menu-item">
+      <i class="fas fa-concierge-bell"></i>
+      <span>Serviços</span>
+    </a>
+    <a onclick="esconder('etapa1', 'etapa4')"class="menu-item">
+      <i class="fas fa-sliders-h"></i>
+      <span>Opções</span>
+    </a>
+  </div>
+</div>
+<!-- INICIO DO RG-->
+ <div class="etapa2" id="etapa2" style="display: none;">
+  <div class="header-bar">
+    <a href="#" class="left-link" onclick="esconder('etapa2', 'etapa1')">Fechar</a>
+    <div class="center-title">Frente</div>
+    <a href="#" class="right-link" style="font-size: 25px; margin-bottom: 10px; color: #074da1;">...</a>
+  </div>
+  <div class="update-info">
+    <span class="icon-circle">✓</span>Atualizado em 30/12/2024 às 03:10
+  </div>
+  <div class="carousel-container">
+    <div class="carousel-wrapper swiper-wrapper">
+      <div class="carousel-slide swiper-slide">
+        <img src="rg1.png" alt="Slide 1">
+      </div>
+      <div class="carousel-slide swiper-slide">
+        <img src="rg2.png" alt="Slide 2">
+      </div>
+      <div class="carousel-slide swiper-slide">
+        <img src="qr-code.png" alt="Slide 3">
+      </div>
+    </div>
+    <!-- Paginação personalizada -->
+    <div class="carousel-pagination">
+      <div class="pagination-icon pagination-icon-profile"></div>
+      <div class="pagination-icon pagination-icon-fingerprint"></div>
+      <div class="pagination-icon pagination-icon-qr"></div>
+    </div>
+  </div>
+
+  <!-- Swiper JS -->
+  <script src="https://unpkg.com/swiper/swiper-bundle.min.js"></script>
+
+  <!-- Inicialização do Swiper -->
+  <script>
+    // Inicializar o Swiper com a nova classe 'carousel-container'
+    var swiper = new Swiper('.carousel-container', {
+      loop: false,
+      pagination: false, // Desativa a paginação padrão do Swiper
+      on: {
+        slideChange: function () {
+          updateCustomPagination(swiper.activeIndex);
+        },
+      },
+    });
+
+    /**
+     * Atualiza o estado dos ícones de paginação personalizados
+     * @param {number} activeIndex - Índice do slide ativo
+     */
+    function updateCustomPagination(activeIndex) {
+      const icons = document.querySelectorAll('.carousel-pagination .pagination-icon');
+      icons.forEach((icon, index) => {
+        icon.classList.toggle('active', index === activeIndex);
+      });
+    }
+
+    /**
+     * Adiciona navegação aos ícones de paginação personalizados
+     */
+    function addPaginationNavigation() {
+      const icons = document.querySelectorAll('.carousel-pagination .pagination-icon');
+      icons.forEach((icon, index) => {
+        icon.addEventListener('click', () => {
+          swiper.slideTo(index);
+        });
+      });
+    }
+
+    // Inicializar estado dos ícones e adicionar eventos de navegação
+    document.addEventListener('DOMContentLoaded', () => {
+      updateCustomPagination(0); // Define o primeiro ícone como ativo
+      addPaginationNavigation(); // Adiciona eventos de clique aos ícones
+    });
+  </script>
+
+   <!-- Script JavaScript -->
+   <script>
+    /**
+     * Função para alternar a visibilidade entre duas divs.
+     * Define a primeira div para 'display: none' e a segunda para 'display: block'.
+     * @param {string} idEsconder - ID da div a ser escondida.
+     * @param {string} idMostrar - ID da div a ser mostrada.
+     */
+    function esconder(idEsconder, idMostrar) {
+        // Seleciona as divs pelo ID
+        var divEsconder = document.getElementById(idEsconder);
+        var divMostrar = document.getElementById(idMostrar);
+
+        if (divEsconder && divMostrar) {
+            // Esconde a primeira div
+            divEsconder.style.display = 'none';
+            // Mostra a segunda div
+            divMostrar.style.display = 'block';
+        } else {
+            console.error('IDs fornecidos não correspondem a elementos existentes.');
+        }
+    }
+</script>
+ </div>
+
+
+
+
+ <!-- ETAPA 4 -->
+  <div class="etapa4" id="etapa4" style="display: none;">
+    <div class="header">
+      <h1>Opções</h1>
+    </div>
+    <div style="width: 100%; height: calc(100vh - 150px); display: flex; justify-content: center; align-items: center; margin-top: 60px;">
+      <img src="page-config.png" alt="Configurações" style="width: 100%; height: 100%; object-fit: contain;">
+    </div>
+    <div class="menu">
+      <a onclick="esconder('etapa4', 'etapa1')" class="menu-item">
+        <i class="fas fa-wallet"></i>
+        <span>Início</span>
+      </a>
+      <a  class="menu-item">
+        <i class="fas fa-plus-circle"></i>
+        <span>Novo</span>
+      </a>
+      <a  class="menu-item">
+        <i class="fas fa-concierge-bell"></i>
+        <span>Serviços</span>
+      </a>
+      <a  class="menu-item active">
+        <i class="fas fa-sliders-h"></i>
+        <span>Opções</span>
+      </a>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="Flynance">
+  <link rel="apple-touch-icon" href="/pwa/ios/192.png">
+  <!-- Swiper CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/swiper/swiper-bundle.min.css" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>Minha Carteira</title>
+  <style>
+    body {
+   
+      font-family: Arial, sans-serif;
+      background-color: #ffffff; /* Fundo cinza claro */
+    }
+
+    .header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background-color: white;
+      text-align: center;
+      padding: 15px 0;
+      border-bottom: 1px solid #ccc; /* Linha fina abaixo do cabeçalho */
+      z-index: 1000;
+    }
+
+    .header h1 {
+      margin: 0;
+      font-size: 17px;
+      color: black;
+      font-weight: 400;
+    }
+
+    .menu {
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+      background-color: white;
+      border-top: 1px solid #ffffff;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      padding: 25px 0;
+      z-index: 1000;
+    }
+
+    .menu-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-decoration: none;
+      color: #666;
+      font-size: 12px;
+    }
+
+    .menu-item.active {
+      color: #0046ad; /* Azul para o item ativo */
+    }
+
+    .menu-item i {
+      font-size: 20px;
+      margin-bottom: 5px;
+    }
+  </style>
+  
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+<!-- INICIO DO SITE -->
+ <div class="etapa1" id="etapa1" > 
+  <div class="header">
+    <h1>Minha Carteira</h1>
+  </div>
+  <div>
+    <div style="width: 100%; height: calc(100vh - 150px); display: flex; justify-content: center; align-items: center; margin-top: 20px;">
+      <img src="page-config.png" alt="Configurações" style="width: 100%; height: 100%; object-fit: contain;">
+    </div>
+
+  </div>
+
+
+  <div class="menu">
+    <a href="#" class="menu-item">
+      <i class="fas fa-wallet"></i>
+      <span>Início</span>
+    </a>
+    <a href="#" class="menu-item">
+      <i class="fas fa-plus-circle"></i>
+      <span>Novo</span>
+    </a>
+    <a href="#" class="menu-item">
+      <i class="fas fa-concierge-bell"></i>
+      <span>Serviços</span>
+    </a>
+    <a href="#" class="menu-item active">
+      <i class="fas fa-sliders-h"></i>
+      <span>Opções</span>
+    </a>
+  </div>
+</div>
+
+
+
+
+
+ </div>
+</body>
+</html>
